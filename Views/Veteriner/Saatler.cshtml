@@ -1,0 +1,21 @@
+@model Veteriner
+@{ var tr = new System.Globalization.CultureInfo("tr-TR").DateTimeFormat; }
+<h2>@Model.AdSoyad - Musaitlik</h2>
+<div class="text-danger">@TempData["Hata"]</div>
+<form asp-action="SaatEkle" method="post" class="row g-2">
+  <input type="hidden" name="veterinerId" value="@Model.Id" />
+  <div class="col-auto"><select name="gun" class="form-select">
+    @foreach (var g in Enum.GetValues<DayOfWeek>()) { <option value="@g">@tr.GetDayName(g)</option> }
+  </select></div>
+  <div class="col-auto"><input type="time" name="baslangic" class="form-control" required /></div>
+  <div class="col-auto"><input type="time" name="bitis" class="form-control" required /></div>
+  <div class="col-auto"><button class="btn btn-primary">Ekle</button></div>
+</form>
+<table class="table">
+  @foreach (var m in Model.Musaitlikler.OrderBy(x => x.Gun).ThenBy(x => x.Baslangic))
+  {
+    <tr><td>@tr.GetDayName(m.Gun)</td><td>@m.Baslangic - @m.Bitis</td>
+      <td><form asp-action="SaatSil" asp-route-id="@m.Id" method="post">
+        <button class="btn btn-sm btn-danger">Sil</button></form></td></tr>
+  }
+</table>

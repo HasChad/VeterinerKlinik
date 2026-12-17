@@ -1,0 +1,25 @@
+@model VeterinerForm
+<h2>Veteriner</h2>
+<form method="post" class="col-md-6">
+  <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+  <input type="hidden" asp-for="Id" />
+  <label asp-for="AdSoyad">Ad Soyad</label><input asp-for="AdSoyad" class="form-control" />
+  <span asp-validation-for="AdSoyad" class="text-danger d-block"></span>
+  <label asp-for="Uzmanlik">Uzmanlik</label><input asp-for="Uzmanlik" class="form-control" />
+  <span asp-validation-for="Uzmanlik" class="text-danger d-block"></span>
+  @if (Model.Id == 0)
+  {
+    <label asp-for="Email">E-posta</label><input asp-for="Email" class="form-control" />
+    <span asp-validation-for="Email" class="text-danger d-block"></span>
+    <label asp-for="Sifre">Sifre</label><input asp-for="Sifre" type="password" class="form-control" />
+    <span asp-validation-for="Sifre" class="text-danger d-block"></span>
+  }
+  <p class="mt-2 mb-0">Verebildigi hizmetler</p>
+  @foreach (Hizmet h in ViewBag.Hizmetler)
+  {
+    <label class="d-block"><input type="checkbox" name="HizmetIds" value="@h.Id"
+      checked="@Model.HizmetIds.Contains(h.Id)" /> @h.Ad</label>
+  }
+  <button class="btn btn-primary mt-3">Kaydet</button>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

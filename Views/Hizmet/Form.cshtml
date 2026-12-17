@@ -1,0 +1,14 @@
+@model Hizmet
+<h2>Hizmet</h2>
+<form method="post" class="col-md-6">
+  <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+  <input type="hidden" asp-for="Id" />
+  <label asp-for="Ad">Ad</label><input asp-for="Ad" class="form-control" />
+  <span asp-validation-for="Ad" class="text-danger d-block"></span>
+  <label asp-for="SureDakika">Sure (dk)</label><input asp-for="SureDakika" class="form-control" />
+  <span asp-validation-for="SureDakika" class="text-danger d-block"></span>
+  <label asp-for="Ucret">Ucret</label><input asp-for="Ucret" class="form-control" />
+  <span asp-validation-for="Ucret" class="text-danger d-block"></span>
+  <button class="btn btn-primary mt-3">Kaydet</button>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

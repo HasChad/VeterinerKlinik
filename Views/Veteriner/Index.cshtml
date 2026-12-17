@@ -1,0 +1,15 @@
+@model List<Veteriner>
+<h2>Veterinerler</h2>
+<div class="text-danger">@TempData["Hata"]</div>
+<a class="btn btn-primary" asp-action="Form">Yeni</a>
+<table class="table">
+  <tr><th>Ad Soyad</th><th>Uzmanlik</th><th>Hizmetler</th><th></th></tr>
+  @foreach (var v in Model)
+  {
+    <tr><td>@v.AdSoyad</td><td>@v.Uzmanlik</td><td>@string.Join(", ", v.Hizmetler.Select(h => h.Ad))</td>
+      <td><form asp-action="Sil" asp-route-id="@v.Id" method="post" onsubmit="return confirm('Silinsin mi?')">
+        <a class="btn btn-sm btn-secondary" asp-action="Form" asp-route-id="@v.Id">Duzenle</a>
+        <a class="btn btn-sm btn-info" asp-action="Saatler" asp-route-id="@v.Id">Saatler</a>
+        <button class="btn btn-sm btn-danger">Sil</button></form></td></tr>
+  }
+</table>

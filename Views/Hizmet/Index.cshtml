@@ -1,0 +1,14 @@
+@model List<Hizmet>
+<h2>Hizmetler</h2>
+<div class="text-danger">@TempData["Hata"]</div>
+<a class="btn btn-primary" asp-action="Form">Yeni</a>
+<table class="table">
+  <tr><th>Ad</th><th>Sure (dk)</th><th>Ucret</th><th></th></tr>
+  @foreach (var h in Model)
+  {
+    <tr><td>@h.Ad</td><td>@h.SureDakika</td><td>@h.Ucret</td>
+      <td><form asp-action="Sil" asp-route-id="@h.Id" method="post" onsubmit="return confirm('Silinsin mi?')">
+        <a class="btn btn-sm btn-secondary" asp-action="Form" asp-route-id="@h.Id">Duzenle</a>
+        <button class="btn btn-sm btn-danger">Sil</button></form></td></tr>
+  }
+</table>
