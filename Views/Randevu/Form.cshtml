@@ -1,0 +1,21 @@
+@model Randevu
+<h2>Randevu</h2>
+<div class="alert alert-warning @(ViewBag.Hata is null ? "d-none" : "")">@ViewBag.Hata</div>
+<form method="post" class="col-md-6">
+  <input type="hidden" asp-for="Id" />
+  <label>Evcil hayvan</label>
+  <select name="evcilHayvanId" class="form-select" required>
+    @foreach (EvcilHayvan h in ViewBag.Hayvanlar) { <option value="@h.Id" selected="@(h.Id == Model.EvcilHayvanId)">@h.Ad</option> }
+  </select>
+  <label>Hizmet</label>
+  <select name="hizmetId" class="form-select" required>
+    @foreach (Hizmet h in ViewBag.Hizmetler) { <option value="@h.Id" selected="@(h.Id == Model.HizmetId)">@h.Ad (@h.SureDakika dk, @h.Ucret TL)</option> }
+  </select>
+  <label>Veteriner</label>
+  <select name="veterinerId" class="form-select" required>
+    @foreach (Veteriner v in ViewBag.Veterinerler) { <option value="@v.Id" selected="@(v.Id == Model.VeterinerId)">@v.AdSoyad</option> }
+  </select>
+  <label>Tarih ve saat</label>
+  <input type="datetime-local" name="baslangic" class="form-control" value="@Model.Baslangic.ToString("yyyy-MM-ddTHH:mm")" required />
+  <button class="btn btn-primary mt-3">Kaydet</button>
+</form>
