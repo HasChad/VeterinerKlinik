@@ -1,0 +1,18 @@
+@model EvcilHayvan
+<h2>Evcil Hayvan</h2>
+<form method="post" class="col-md-6">
+  <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+  <input type="hidden" asp-for="Id" />
+  <label>Ad</label><input asp-for="Ad" class="form-control" />
+  <span asp-validation-for="Ad" class="text-danger d-block"></span>
+  <label>Tur</label><input asp-for="Tur" class="form-control" />
+  <span asp-validation-for="Tur" class="text-danger d-block"></span>
+  <label>Irk</label><input asp-for="Irk" class="form-control" />
+  <span asp-validation-for="Irk" class="text-danger d-block"></span>
+  <label>Dogum tarihi</label><input asp-for="DogumTarihi" class="form-control" />
+  <span asp-validation-for="DogumTarihi" class="text-danger d-block"></span>
+  <label>Kilo</label><input asp-for="Kilo" class="form-control" />
+  <span asp-validation-for="Kilo" class="text-danger d-block"></span>
+  <button class="btn btn-primary mt-3">Kaydet</button>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

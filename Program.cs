@@ -17,6 +17,7 @@ builder.Services.AddDefaultIdentity<IdentityUser>(o =>
         o.Password.RequireNonAlphanumeric = false;
     })
     .AddRoles<IdentityRole>()
+    .AddClaimsPrincipalFactory<UyeClaimsFactory>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 
 builder.Services.AddControllersWithViews();

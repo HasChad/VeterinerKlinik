@@ -1,0 +1,20 @@
+@model EvcilHayvan
+@{ var personel = User.IsInRole("Admin") || User.IsInRole("Veteriner"); }
+<h2>@Model.Ad</h2>
+<p>@Model.Tur, @Model.Irk, @Model.DogumTarihi, @Model.Kilo kg</p>
+<h4>Asi kayitlari</h4>
+@if (personel) { <a class="btn btn-primary" asp-action="AsiForm" asp-route-hayvanId="@Model.Id">Asi ekle</a> }
+<table class="table">
+  <tr><th>Asi</th><th>Yapildi</th><th>Sonraki doz</th><th></th></tr>
+  @foreach (var a in Model.Asilar.OrderByDescending(x => x.YapildigiTarih))
+  {
+    <tr><td>@a.AsiAdi</td><td>@a.YapildigiTarih</td><td>@a.SonrakiDozTarihi</td><td>
+      @if (personel)
+      {
+        <form asp-action="AsiSil" asp-route-id="@a.Id" method="post" onsubmit="return confirm('Silinsin mi?')">
+          <a class="btn btn-sm btn-secondary" asp-action="AsiForm" asp-route-hayvanId="@Model.Id" asp-route-id="@a.Id">Duzenle</a>
+          <button class="btn btn-sm btn-danger">Sil</button>
+        </form>
+      }</td></tr>
+  }
+</table>

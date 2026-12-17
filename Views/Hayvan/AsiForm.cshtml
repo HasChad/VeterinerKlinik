@@ -1,0 +1,14 @@
+@model AsiKaydi
+<h2>Asi Kaydi</h2>
+<form method="post" class="col-md-6">
+  <input type="hidden" asp-for="Id" />
+  <input type="hidden" asp-for="EvcilHayvanId" />
+  <label>Asi adi</label><input asp-for="AsiAdi" class="form-control" />
+  <span asp-validation-for="AsiAdi" class="text-danger d-block"></span>
+  <label>Yapildigi tarih</label><input asp-for="YapildigiTarih" class="form-control" />
+  <span asp-validation-for="YapildigiTarih" class="text-danger d-block"></span>
+  <label>Sonraki doz</label><input asp-for="SonrakiDozTarihi" class="form-control" />
+  <span asp-validation-for="SonrakiDozTarihi" class="text-danger d-block"></span>
+  <button class="btn btn-primary mt-3">Kaydet</button>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

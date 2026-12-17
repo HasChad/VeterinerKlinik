@@ -1,0 +1,18 @@
+@model List<EvcilHayvan>
+<h2>Evcil Hayvanlar</h2>
+<div class="text-danger">@TempData["Hata"]</div>
+@if (User.IsInRole("Uye")) { <a class="btn btn-primary" asp-action="Form">Yeni</a> }
+<table class="table">
+  <tr><th>Ad</th><th>Tur</th><th>Irk</th><th>Sahip</th><th></th></tr>
+  @foreach (var h in Model)
+  {
+    <tr><td>@h.Ad</td><td>@h.Tur</td><td>@h.Irk</td><td>@h.Sahip?.Email</td>
+      <td><form asp-action="Sil" asp-route-id="@h.Id" method="post" onsubmit="return confirm('Silinsin mi?')">
+        <a class="btn btn-sm btn-info" asp-action="Detay" asp-route-id="@h.Id">Detay / Asilar</a>
+        @if (!User.IsInRole("Veteriner"))
+        {
+          <a class="btn btn-sm btn-secondary" asp-action="Form" asp-route-id="@h.Id">Duzenle</a>
+          <button class="btn btn-sm btn-danger">Sil</button>
+        }</form></td></tr>
+  }
+</table>
